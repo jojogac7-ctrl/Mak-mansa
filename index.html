@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mansa Plus | Luxury Real Estate · Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #080808;
+    --black-m: #101010;
+    --black-l: #181818;
+    --black-ll:#222222;
+    --white:   #ffffff;
+    --off:     #f5f5f3;
+    --light:   #ebebea;
+    --mid:     #888888;
+    --muted:   #555555;
+    --border:  rgba(255,255,255,0.08);
+    --border-l:rgba(0,0,0,0.08);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Jost',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+  /* DEMO BANNER */
+  .banner{background:white;color:var(--black);text-align:center;padding:10px 20px;font-size:11px;letter-spacing:.15em;font-weight:500;font-family:'Jost',sans-serif;}
+  .banner a{color:var(--black);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.3);}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:80px;transition:all .4s;}
+  nav.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;color:white;text-decoration:none;letter-spacing:.1em;}
+  .nav-logo strong{font-style:normal;font-weight:500;}
+  .nav-links{display:flex;gap:44px;list-style:none;}
+  .nav-links a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;font-weight:400;transition:color .25s;}
+  .nav-links a:hover{color:white;}
+  .nav-cta{background:white!important;color:var(--black)!important;padding:10px 24px;font-weight:500!important;letter-spacing:.15em!important;}
+  .nav-cta:hover{background:var(--off)!important;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .hamburger span{display:block;width:22px;height:1px;background:white;}
+
+  /* HERO — full viewport cinematic */
+  .hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+
+  /* Video/image background */
+  .hero-bg{position:absolute;inset:0;background:var(--black-l);}
+  .hero-bg-img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.45) contrast(1.1);}
+
+  /* Cinematic grain overlay */
+  .hero-grain{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;}
+
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,1) 0%,rgba(8,8,8,.4) 40%,transparent 70%);}
+
+  .hero-content{position:relative;z-index:2;padding:0 64px 80px;width:100%;}
+
+  .hero-label{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:24px;display:flex;align-items:center;gap:14px;opacity:0;animation:fup 1s ease .3s forwards;}
+  .hero-label::before{content:'';display:block;width:32px;height:1px;background:rgba(255,255,255,.4);}
+
+  .hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,7vw,100px);font-weight:300;line-height:1.0;color:white;letter-spacing:-.02em;margin-bottom:32px;opacity:0;animation:fup 1s ease .5s forwards;}
+  .hero-h1 em{font-style:italic;color:rgba(255,255,255,.7);}
+
+  .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;opacity:0;animation:fup 1s ease .8s forwards;}
+
+  .hero-stats{display:flex;gap:48px;}
+  .hs-item{}
+  .hs-n{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:white;line-height:1;display:block;}
+  .hs-l{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px;display:block;}
+
+  .hero-cta-group{display:flex;gap:14px;align-items:center;}
+  .btn-white{display:inline-flex;align-items:center;gap:10px;background:white;color:var(--black);padding:16px 36px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .25s;font-family:'Jost',sans-serif;border:none;cursor:pointer;}
+  .btn-white:hover{background:var(--off);transform:translateY(-1px);}
+  .btn-outline-w{display:inline-flex;align-items:center;gap:10px;background:transparent;color:rgba(255,255,255,.7);padding:15px 36px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;text-decoration:none;border:1px solid rgba(255,255,255,.25);transition:all .25s;font-family:'Jost',sans-serif;}
+  .btn-outline-w:hover{border-color:white;color:white;}
+
+  /* SCROLL INDICATOR */
+  .scroll-ind{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;opacity:0;animation:fup 1s ease 1.2s forwards;}
+  .scroll-ind-line{width:1px;height:48px;background:rgba(255,255,255,.2);position:relative;overflow:hidden;}
+  .scroll-ind-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:white;animation:scrollDown 2s ease-in-out infinite;}
+  .scroll-ind-txt{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+
+  /* TICKER */
+  .ticker{background:white;padding:16px 0;overflow:hidden;white-space:nowrap;}
+  .ticker-track{display:inline-flex;animation:marquee 30s linear infinite;}
+  .ti{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--black);padding:0 48px;font-weight:400;opacity:.6;}
+  .ti-sep{color:var(--black);opacity:.2;font-size:8px;vertical-align:middle;}
+
+  /* INTRO SECTION */
+  .intro{padding:120px 64px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--black);}
+  .intro-left{}
+  .intro-tag{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+  .intro-tag::before{content:'';display:block;width:20px;height:1px;background:rgba(255,255,255,.35);}
+  .intro-h{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.5vw,60px);font-weight:300;line-height:1.1;color:white;letter-spacing:-.01em;margin-bottom:32px;}
+  .intro-h em{font-style:italic;color:rgba(255,255,255,.55);}
+  .intro-body{font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.45);font-weight:300;margin-bottom:40px;}
+  .intro-metrics{display:flex;gap:0;border-top:1px solid var(--border);padding-top:40px;}
+  .im{flex:1;padding-right:32px;border-right:1px solid var(--border);}
+  .im:last-child{border-right:none;padding-right:0;padding-left:32px;}
+  .im:first-child{padding-left:0;}
+  .im-n{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:white;line-height:1;display:block;margin-bottom:4px;}
+  .im-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+
+  .intro-right{position:relative;}
+  .intro-img-wrap{position:relative;}
+  .intro-img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.1);}
+  .intro-img-frame{position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);pointer-events:none;transform:translate(12px,12px);}
+
+  /* YT EMBED STRIP */
+  .yt-strip{background:var(--black-m);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 64px;}
+  .yt-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+  .yt-head-left .intro-tag{margin-bottom:12px;}
+  .yt-head-left .intro-h{margin-bottom:0;font-size:clamp(28px,3.5vw,46px);}
+  .yt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+
+  .yt-card{position:relative;aspect-ratio:16/9;background:var(--black-l);cursor:pointer;overflow:hidden;display:block;text-decoration:none;}
+  .yt-card-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--black-l);transition:background .3s;position:relative;}
+  .yt-card:hover .yt-card-ph{background:var(--black-ll);}
+  .yt-play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;}
+  .yt-card:hover .yt-play{background:white;transform:scale(1.08);}
+  .yt-play-tri{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:18px solid var(--black);margin-left:3px;}
+  .yt-card-info{position:absolute;bottom:0;left:0;right:0;padding:20px 18px;background:linear-gradient(to top,rgba(8,8,8,.95) 0%,transparent 100%);}
+  .yt-card-title{font-size:13.5px;font-weight:400;color:white;margin-bottom:4px;line-height:1.4;}
+  .yt-card-price{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:rgba(255,255,255,.75);}
+  .yt-card-tag{position:absolute;top:14px;left:14px;background:white;color:var(--black);padding:4px 12px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;}
+  .yt-ph-note{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.2);position:absolute;bottom:16px;left:0;right:0;text-align:center;}
+
+  /* LISTINGS */
+  .listings{padding:120px 64px;background:var(--black);}
+  .listings-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:64px;flex-wrap:wrap;gap:20px;}
+  .listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+
+  .listing-card{background:var(--black);position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;}
+  .listing-img-wrap{position:relative;overflow:hidden;aspect-ratio:4/3;}
+  .listing-img-ph{width:100%;height:100%;background:var(--black-l);display:flex;align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.25,.46,.45,.94);}
+  .listing-card:hover .listing-img-ph{transform:scale(1.04);}
+  .listing-ph-icon{font-size:32px;opacity:.12;}
+  .listing-img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(30%);transition:transform .7s cubic-bezier(.25,.46,.45,.94);}
+  .listing-card:hover .listing-img{transform:scale(1.04);}
+  .listing-status{position:absolute;top:16px;left:16px;background:white;color:var(--black);padding:4px 12px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;}
+  .listing-body{padding:24px 20px;flex:1;background:var(--black-m);border:1px solid var(--border);border-top:none;}
+  .listing-price{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:white;margin-bottom:6px;}
+  .listing-name{font-size:12.5px;font-weight:400;color:rgba(255,255,255,.6);margin-bottom:12px;letter-spacing:.03em;}
+  .listing-loc{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px;}
+  .listing-specs{display:flex;gap:20px;padding-top:16px;border-top:1px solid var(--border);}
+  .spec{font-size:11.5px;color:rgba(255,255,255,.4);font-weight:300;}
+  .spec strong{color:white;font-weight:500;display:block;font-size:13px;}
+  .listing-cta{display:block;margin-top:16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);text-decoration:none;transition:color .25s;}
+  .listing-cta:hover{color:white;}
+
+  /* FEATURED — full width listing */
+  .featured{background:var(--black-m);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;min-height:600px;}
+  .featured-img{position:relative;overflow:hidden;background:var(--black-l);}
+  .featured-img-ph{width:100%;height:100%;min-height:500px;display:flex;align-items:center;justify-content:center;}
+  .featured-badge{position:absolute;top:32px;left:32px;background:white;color:var(--black);padding:6px 18px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;}
+  .featured-content{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;}
+  .featured-price{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);font-weight:300;color:white;line-height:1;margin-bottom:8px;}
+  .featured-name{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:32px;letter-spacing:.04em;}
+  .featured-body{font-size:14px;line-height:1.85;color:rgba(255,255,255,.4);font-weight:300;margin-bottom:40px;}
+  .featured-specs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:44px;}
+  .fspec{padding:16px 0;border-bottom:1px solid var(--border);}
+  .fspec-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px;}
+  .fspec-v{font-size:14px;color:white;font-weight:400;}
+
+  /* TESTIMONIALS */
+  .testi{padding:120px 64px;background:var(--black);}
+  .testi-head{text-align:center;margin-bottom:80px;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+  .t-card{background:var(--black-m);padding:48px 36px;}
+  .t-card:nth-child(2){background:white;}
+  .t-card:nth-child(2) .t-txt{color:rgba(0,0,0,.7);}
+  .t-card:nth-child(2) .t-auth{color:var(--black);}
+  .t-card:nth-child(2) .t-loc{color:rgba(0,0,0,.4);}
+  .t-card:nth-child(2) .t-stars{color:var(--black);}
+  .t-stars{color:rgba(255,255,255,.5);font-size:13px;letter-spacing:3px;margin-bottom:22px;display:block;}
+  .t-txt{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;font-weight:300;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:28px;}
+  .t-auth{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:white;}
+  .t-loc{font-size:11px;color:rgba(255,255,255,.3);margin-top:4px;}
+
+  /* SOCIAL PROOF */
+  .social-proof{background:var(--black-m);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;}
+  .sp-item{background:var(--black);padding:40px 32px;text-align:center;border:1px solid var(--border);transition:background .3s;}
+  .sp-item:hover{background:var(--black-l);}
+  .sp-n{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:white;line-height:1;display:block;margin-bottom:6px;}
+  .sp-l{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+
+  /* CONTACT */
+  .contact{padding:120px 64px;background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+  .contact-left .intro-body{margin-bottom:0;}
+  .contact-channels{margin-top:40px;display:flex;flex-direction:column;gap:0;}
+  .cc{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:all .25s;}
+  .cc:hover .cc-val{color:white;}
+  .cc:hover .cc-arr{transform:translateX(4px);}
+  .cc-icon{width:44px;height:44px;background:var(--black-l);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .cc-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:3px;font-weight:400;}
+  .cc-val{font-size:14px;color:rgba(255,255,255,.65);font-weight:300;transition:color .25s;}
+  .cc-arr{margin-left:auto;font-size:18px;color:rgba(255,255,255,.2);transition:transform .25s;}
+
+  .contact-form{background:var(--black-m);border:1px solid var(--border);padding:52px 44px;}
+  .form-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:white;margin-bottom:6px;}
+  .form-sub{font-size:13px;color:rgba(255,255,255,.3);margin-bottom:36px;font-weight:300;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fg{margin-bottom:16px;}
+  .fg label{display:block;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px;font-weight:400;}
+  .fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:13px 16px;color:white;font-size:14px;font-family:'Jost',sans-serif;outline:none;transition:border-color .25s;-webkit-appearance:none;}
+  .fg input::placeholder{color:rgba(255,255,255,.18);}
+  .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(255,255,255,.4);}
+  .fg select option{background:var(--black-m);}
+  .fg textarea{resize:vertical;min-height:100px;}
+  .f-sub{width:100%;background:white;color:var(--black);padding:15px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;transition:all .25s;margin-top:4px;}
+  .f-sub:hover{background:var(--off);}
+
+  /* FOOTER */
+  footer{background:var(--black-m);padding:72px 64px 36px;border-top:1px solid var(--border);}
+  .ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border);}
+  .fl-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;font-style:italic;color:white;margin-bottom:16px;}
+  .fl-logo strong{font-style:normal;}
+  .fl-tag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:16px;}
+  .fl-desc{font-size:13px;line-height:1.8;color:rgba(255,255,255,.25);font-weight:300;max-width:260px;}
+  .fl-socs{display:flex;gap:8px;margin-top:24px;}
+  .fl-soc{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);text-decoration:none;font-size:11px;transition:all .2s;font-weight:500;}
+  .fl-soc:hover{border-color:rgba(255,255,255,.4);color:white;}
+  .fc-t{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:20px;}
+  .fl-links{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .fl-links a{font-size:13px;color:rgba(255,255,255,.25);text-decoration:none;transition:color .2s;font-weight:300;}
+  .fl-links a:hover{color:rgba(255,255,255,.65);}
+  .fb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .fb-c{font-size:11px;color:rgba(255,255,255,.18);}
+  .fb-cr{font-size:11px;color:rgba(255,255,255,.18);}
+  .fb-cr a{color:rgba(255,255,255,.35);text-decoration:none;}
+
+  /* CLAIM */
+  .claim{background:white;padding:24px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  .claim-txt{font-size:13.5px;color:var(--black);font-weight:300;}
+  .claim-txt strong{font-weight:600;}
+  .claim-btn{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:white;padding:12px 26px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .25s;white-space:nowrap;font-family:'Jost',sans-serif;}
+  .claim-btn:hover{background:var(--black-l);}
+
+  /* STICKY CTA */
+  .swa{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+  .swa-lbl{background:white;color:var(--black);font-size:10.5px;padding:7px 14px;white-space:nowrap;font-weight:500;opacity:0;transform:translateX(10px);transition:all .3s;pointer-events:none;letter-spacing:.06em;}
+  .swa:hover .swa-lbl{opacity:1;transform:translateX(0);}
+  .swa-btn{width:54px;height:54px;background:white;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(255,255,255,.15);text-decoration:none;font-size:22px;animation:waf 3s ease-in-out infinite;}
+
+  @keyframes fup{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes waf{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  @keyframes scrollDown{0%{top:-100%;}100%{top:100%;}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  @media(max-width:960px){
+    nav{padding:0 24px;} .nav-links{display:none;} .hamburger{display:flex;}
+    .hero-content{padding:0 24px 60px;}
+    .intro,.testi,.contact,.listings{padding:80px 24px;}
+    .yt-strip{padding:72px 24px;}
+    .intro{grid-template-columns:1fr;}
+    .yt-grid,.listings-grid{grid-template-columns:1fr 1fr;}
+    .featured{grid-template-columns:1fr;} .featured-content{padding:48px 28px;}
+    .social-proof{padding:40px 24px;grid-template-columns:1fr 1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .contact{grid-template-columns:1fr;gap:52px;}
+    footer{padding:56px 24px 28px;} .ft{grid-template-columns:1fr 1fr;gap:36px;}
+    .claim{padding:18px 24px;flex-direction:column;text-align:center;}
+    .form-row{grid-template-columns:1fr;}
+    .hero-stats{gap:28px;}
+    .hero-cta-group{flex-direction:column;align-items:flex-start;}
+    .intro-metrics{flex-direction:column;gap:20px;}
+    .im{border-right:none;padding:0;border-bottom:1px solid var(--border);padding-bottom:20px;}
+    .im:last-child{border-bottom:none;}
+  }
+  @media(max-width:540px){
+    .yt-grid,.listings-grid{grid-template-columns:1fr;}
+    .social-proof{grid-template-columns:1fr 1fr;}
+    .featured-specs{grid-template-columns:1fr;}
+    .ft{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  🔒 Design proposal for Mansa Plus — not yet live &nbsp;·&nbsp; Built by <a href="mailto:josiegacau@gmail.com">Josie Gacau</a> &nbsp;·&nbsp; <a href="https://wa.me/254745882043">+254 745 882 043</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><strong>Mansa</strong> Plus</a>
+  <ul class="nav-links">
+    <li><a href="#listings">Properties</a></li>
+    <li><a href="#yt-tours">Video Tours</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/254719186889?text=Hi!%20I%27d%20like%20to%20enquire%20about%20a%20property%20from%20Mansa%20Plus" class="nav-cta" target="_blank">Enquire Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <!-- Hero background: Cinematic dark placeholder — replace with aerial drone shot -->
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#0e0e0e 0%,#1a1a1a 50%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;position:relative;">
+      <div style="text-align:center;opacity:.06;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:200px;font-weight:300;line-height:1;color:white;letter-spacing:-.05em;">M+</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-grain"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-label">Your Favorite Realtor · Kenya</p>
+    <h1 class="hero-h1">
+      Kenya's Most<br>Cinematic <em>Real<br>Estate</em> Experience.
+    </h1>
+    <div class="hero-bottom">
+      <div class="hero-stats">
+        <div class="hs-item">
+          <span class="hs-n">170K+</span>
+          <span class="hs-l">TikTok Followers</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-n">58K+</span>
+          <span class="hs-l">Instagram</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-n">$200M+</span>
+          <span class="hs-l">Properties Showcased</span>
+        </div>
+      </div>
+      <div class="hero-cta-group">
+        <a href="#listings" class="btn-white">View Properties</a>
+        <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="btn-outline-w">▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-ind-line"></div>
+    <span class="scroll-ind-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti">Runda</span><span class="ti-sep"> · </span>
+    <span class="ti">Lavington</span><span class="ti-sep"> · </span>
+    <span class="ti">Westlands</span><span class="ti-sep"> · </span>
+    <span class="ti">Kilimani</span><span class="ti-sep"> · </span>
+    <span class="ti">Nyali</span><span class="ti-sep"> · </span>
+    <span class="ti">Karen</span><span class="ti-sep"> · </span>
+    <span class="ti">Kiambu Road</span><span class="ti-sep"> · </span>
+    <span class="ti">Ruiru</span><span class="ti-sep"> · </span>
+    <span class="ti">Rongai</span><span class="ti-sep"> · </span>
+    <span class="ti">#BigRichTown</span><span class="ti-sep"> · </span>
+    <span class="ti">Your Favorite Realtor</span><span class="ti-sep"> · </span>
+    <span class="ti">Runda</span><span class="ti-sep"> · </span>
+    <span class="ti">Lavington</span><span class="ti-sep"> · </span>
+    <span class="ti">Westlands</span><span class="ti-sep"> · </span>
+    <span class="ti">Kilimani</span><span class="ti-sep"> · </span>
+    <span class="ti">Nyali</span><span class="ti-sep"> · </span>
+    <span class="ti">Karen</span><span class="ti-sep"> · </span>
+    <span class="ti">Kiambu Road</span><span class="ti-sep"> · </span>
+    <span class="ti">Ruiru</span><span class="ti-sep"> · </span>
+    <span class="ti">Rongai</span><span class="ti-sep"> · </span>
+    <span class="ti">#BigRichTown</span><span class="ti-sep"> · </span>
+    <span class="ti">Your Favorite Realtor</span><span class="ti-sep"> · </span>
+  </div>
+</div>
+
+<!-- INTRO / ABOUT -->
+<section class="intro" id="about">
+  <div class="intro-left reveal">
+    <p class="intro-tag">About Mak Mansa</p>
+    <h2 class="intro-h">Kenya's Properties.<br><em>Seen Like Never<br>Before.</em></h2>
+    <p class="intro-body">Mak Mansa isn't just a realtor — he's a licensed drone pilot, a content creator, and the man who put Kenya's most extraordinary homes on the world's screen. From Ksh 2.8M plots to $1.3M penthouses overlooking Nairobi, every property gets the cinematic treatment it deserves.</p>
+    <p class="intro-body" style="margin-top:16px;">With 170K+ TikTok followers and a YouTube channel that has redefined how Kenya buys and sells property, Mansa Plus is the future of East African real estate.</p>
+    <div class="intro-metrics">
+      <div class="im"><span class="im-n">170K+</span><span class="im-l">TikTok Followers</span></div>
+      <div class="im"><span class="im-n">58K+</span><span class="im-l">Instagram</span></div>
+      <div class="im"><span class="im-n">2.2M+</span><span class="im-l">TikTok Likes</span></div>
+    </div>
+  </div>
+  <div class="intro-right reveal">
+    <div class="intro-img-wrap">
+      <!-- Replace with Mak Mansa portrait photo -->
+      <div style="width:100%;aspect-ratio:4/5;background:var(--black-l);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;opacity:.15;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:white;">MM</div>
+          <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:white;margin-top:8px;">Add Mak Mansa photo</div>
+        </div>
+      </div>
+      <div class="intro-img-frame"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="social-proof">
+  <div class="sp-item"><span class="sp-n">170K+</span><span class="sp-l">TikTok Followers</span></div>
+  <div class="sp-item"><span class="sp-n">58K+</span><span class="sp-l">Instagram</span></div>
+  <div class="sp-item"><span class="sp-n">15K+</span><span class="sp-l">Twitter / X</span></div>
+  <div class="sp-item"><span class="sp-n">2.2M+</span><span class="sp-l">TikTok Likes</span></div>
+</div>
+
+<!-- YOUTUBE TOURS -->
+<section class="yt-strip" id="yt-tours">
+  <div class="yt-head reveal">
+    <div class="yt-head-left">
+      <p class="intro-tag">Video Tours</p>
+      <h2 class="intro-h">Watch Before<br><em>You Visit.</em></h2>
+    </div>
+    <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="btn-white">Watch All on YouTube ↗</a>
+  </div>
+  <div class="yt-grid reveal">
+
+    <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="yt-card">
+      <div class="yt-card-ph">
+        <div class="yt-play"><div class="yt-play-tri"></div></div>
+        <div class="yt-ph-note">Video thumbnail — add from YouTube</div>
+      </div>
+      <span class="yt-card-tag">Penthouse</span>
+      <div class="yt-card-info">
+        <div class="yt-card-title">4-Bedroom Penthouse · 360° Nairobi Views</div>
+        <div class="yt-card-price">$1.3M</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="yt-card">
+      <div class="yt-card-ph">
+        <div class="yt-play"><div class="yt-play-tri"></div></div>
+        <div class="yt-ph-note">Video thumbnail — add from YouTube</div>
+      </div>
+      <span class="yt-card-tag">Mansion</span>
+      <div class="yt-card-info">
+        <div class="yt-card-title">5-Bedroom Runda Mansion · Full Drone Tour</div>
+        <div class="yt-card-price">Ksh 200M</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="yt-card">
+      <div class="yt-card-ph">
+        <div class="yt-play"><div class="yt-play-tri"></div></div>
+        <div class="yt-ph-note">Video thumbnail — add from YouTube</div>
+      </div>
+      <span class="yt-card-tag">Estate</span>
+      <div class="yt-card-info">
+        <div class="yt-card-title">4BR + 3BR on 1.1 Acres · Kiambu Road</div>
+        <div class="yt-card-price">Ksh 157M</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FEATURED LISTING -->
+<div class="featured reveal">
+  <div class="featured-img">
+    <div class="featured-img-ph">
+      <div style="text-align:center;opacity:.1;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;color:white;">Featured<br>Property</div>
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:white;margin-top:12px;">Add hero photo</div>
+      </div>
+    </div>
+    <div class="featured-badge">Featured Listing</div>
+  </div>
+  <div class="featured-content">
+    <div class="intro-tag" style="margin-bottom:20px;">Westlands · Nairobi</div>
+    <div class="featured-price">$1.3M</div>
+    <div class="featured-name">4-Bedroom Penthouse — The One That Started It All</div>
+    <p class="featured-body">Almost a full 360-degree view of Nairobi City and beyond. Floor-to-ceiling glass, European finishes, rooftop terrace. The most cinematic property in Nairobi — as seen on Mansa Plus YouTube.</p>
+    <div class="featured-specs">
+      <div class="fspec"><div class="fspec-l">Bedrooms</div><div class="fspec-v">4 Bedrooms</div></div>
+      <div class="fspec"><div class="fspec-l">Location</div><div class="fspec-v">Westlands, Nairobi</div></div>
+      <div class="fspec"><div class="fspec-l">Price</div><div class="fspec-v">$1,300,000</div></div>
+      <div class="fspec"><div class="fspec-l">Type</div><div class="fspec-v">Penthouse</div></div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20the%20%241.3M%20Penthouse%20from%20Mansa%20Plus" target="_blank" class="btn-white">Enquire with Ray</a>
+      <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="btn-outline-w">Watch Video Tour</a>
+    </div>
+  </div>
+</div>
+
+<!-- ALL LISTINGS -->
+<section class="listings" id="listings">
+  <div class="listings-head reveal">
+    <div>
+      <p class="intro-tag">Current Listings</p>
+      <h2 class="intro-h">Properties For <em>Sale.</em></h2>
+    </div>
+    <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27d%20like%20to%20see%20all%20available%20Mansa%20Plus%20listings" target="_blank" class="btn-white">View All Listings</a>
+  </div>
+  <div class="listings-grid reveal">
+
+    <div class="listing-card">
+      <div class="listing-img-wrap">
+        <div class="listing-img-ph"><div class="listing-ph-icon">🏛️</div></div>
+        <div class="listing-status">For Sale</div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">Ksh 200M</div>
+        <div class="listing-name">5-Bedroom Luxury Villa</div>
+        <div class="listing-loc">📍 Runda, Nairobi</div>
+        <div class="listing-specs">
+          <div class="spec"><strong>5</strong>Beds</div>
+          <div class="spec"><strong>5</strong>Baths</div>
+          <div class="spec"><strong>Runda</strong>Location</div>
+        </div>
+        <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20the%20Ksh%20200M%20Runda%20property" target="_blank" class="listing-cta">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img-wrap">
+        <div class="listing-img-ph"><div class="listing-ph-icon">🏢</div></div>
+        <div class="listing-status">For Sale</div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">Ksh 157M</div>
+        <div class="listing-name">4BR + 3BR on 1.1 Acres</div>
+        <div class="listing-loc">📍 Kiambu Road, Nairobi</div>
+        <div class="listing-specs">
+          <div class="spec"><strong>7</strong>Beds</div>
+          <div class="spec"><strong>1.1ac</strong>Plot</div>
+          <div class="spec"><strong>Kiambu Rd</strong>Location</div>
+        </div>
+        <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20the%20Ksh%20157M%20Kiambu%20Road%20property" target="_blank" class="listing-cta">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img-wrap">
+        <div class="listing-img-ph"><div class="listing-ph-icon">🏙️</div></div>
+        <div class="listing-status">For Sale</div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">Ksh 33.6M</div>
+        <div class="listing-name">4BR + DSQ Apartments</div>
+        <div class="listing-loc">📍 Westlands / Lavington</div>
+        <div class="listing-specs">
+          <div class="spec"><strong>4</strong>Beds</div>
+          <div class="spec"><strong>213sqm</strong>Size</div>
+          <div class="spec"><strong>Westlands</strong>Location</div>
+        </div>
+        <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20the%20Ksh%2033.6M%20Westlands%20apartment" target="_blank" class="listing-cta">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img-wrap">
+        <div class="listing-img-ph"><div class="listing-ph-icon">🌿</div></div>
+        <div class="listing-status">For Sale</div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">Ksh 8.75M</div>
+        <div class="listing-name">3-Bedroom Home</div>
+        <div class="listing-loc">📍 Juja, Nairobi</div>
+        <div class="listing-specs">
+          <div class="spec"><strong>3</strong>Beds</div>
+          <div class="spec"><strong>6mo</strong>Plan</div>
+          <div class="spec"><strong>Juja</strong>Location</div>
+        </div>
+        <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20the%20Ksh%208.75M%20Juja%20home" target="_blank" class="listing-cta">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img-wrap">
+        <div class="listing-img-ph"><div class="listing-ph-icon">🏗️</div></div>
+        <div class="listing-status">For Sale</div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">Ksh 2.8M</div>
+        <div class="listing-name">1/8 Acre Plots</div>
+        <div class="listing-loc">📍 Behind Tatu City</div>
+        <div class="listing-specs">
+          <div class="spec"><strong>1/8ac</strong>Size</div>
+          <div class="spec"><strong>3yr</strong>Plan</div>
+          <div class="spec"><strong>Ruiru</strong>Location</div>
+        </div>
+        <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20the%20Ksh%202.8M%20plots%20near%20Tatu%20City" target="_blank" class="listing-cta">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="listing-card">
+      <div class="listing-img-wrap">
+        <div class="listing-img-ph"><div class="listing-ph-icon">✨</div></div>
+        <div class="listing-status">For Sale</div>
+      </div>
+      <div class="listing-body">
+        <div class="listing-price">Ksh 18.5M</div>
+        <div class="listing-name">Luxury Apartment</div>
+        <div class="listing-loc">📍 Kilimani, Nairobi</div>
+        <div class="listing-specs">
+          <div class="spec"><strong>2</strong>Beds</div>
+          <div class="spec"><strong>DSQ</strong>Included</div>
+          <div class="spec"><strong>Kilimani</strong>Location</div>
+        </div>
+        <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27m%20interested%20in%20a%20Kilimani%20apartment%20from%20Mansa%20Plus" target="_blank" class="listing-cta">Enquire Now →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="testi-head reveal">
+    <p class="intro-tag" style="justify-content:center;margin-bottom:12px;">Client Stories</p>
+    <h2 class="intro-h" style="text-align:center;">Bought Through <em>Mansa Plus.</em></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="t-card">
+      <span class="t-stars">★★★★★</span>
+      <p class="t-txt">"I watched the YouTube tour at 2am and called Ray first thing in the morning. Closed on my Lavington apartment two weeks later. Mak's videos are the real thing — no filters, no lies."</p>
+      <p class="t-auth">James M.</p>
+      <p class="t-loc">Lavington Apartment · Ksh 24.6M</p>
+    </div>
+    <div class="t-card">
+      <span class="t-stars">★★★★★</span>
+      <p class="t-txt">"Mak flew his drone over our property and the video got 800K views on TikTok. We had 40 serious enquiries in a week. This man is genuinely redefining property marketing in Kenya."</p>
+      <p class="t-auth">Wanjiku N.</p>
+      <p class="t-loc">Runda Villa · Listed via Mansa Plus</p>
+    </div>
+    <div class="t-card">
+      <span class="t-stars">★★★★★</span>
+      <p class="t-txt">"From the plot near Tatu City to moving in, the whole process was seamless. Ray was always available. The 3-year payment plan made it possible for us. Best investment we ever made."</p>
+      <p class="t-auth">David & Amina K.</p>
+      <p class="t-loc">Plot · Ksh 2.8M · Ruiru</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <p class="intro-tag">Get In Touch</p>
+    <h2 class="intro-h">Find Your<br><em>Dream Property.</em></h2>
+    <p class="intro-body">Ready to buy, sell, or just explore? Reach out to Ray — Mak Mansa's dedicated client manager — available 9am–5pm EAT for all property enquiries.</p>
+    <div class="contact-channels">
+      <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27d%20like%20to%20enquire%20about%20a%20Mansa%20Plus%20property" target="_blank" class="cc">
+        <div class="cc-icon">💬</div>
+        <div><p class="cc-lbl">WhatsApp · Call Ray</p><p class="cc-val">+254 719 186 889</p></div>
+        <span class="cc-arr">→</span>
+      </a>
+      <a href="https://instagram.com/makmansa" target="_blank" class="cc">
+        <div class="cc-icon">📸</div>
+        <div><p class="cc-lbl">Instagram</p><p class="cc-val">@makmansa · 58K Followers</p></div>
+        <span class="cc-arr">→</span>
+      </a>
+      <a href="https://tiktok.com/@makmansa" target="_blank" class="cc">
+        <div class="cc-icon">🎵</div>
+        <div><p class="cc-lbl">TikTok</p><p class="cc-val">@makmansa · 170K Followers</p></div>
+        <span class="cc-arr">→</span>
+      </a>
+      <a href="https://www.youtube.com/@MansaPlus" target="_blank" class="cc">
+        <div class="cc-icon">▶</div>
+        <div><p class="cc-lbl">YouTube</p><p class="cc-val">Mansa Plus · Property Tours</p></div>
+        <span class="cc-arr">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-form reveal">
+    <h3 class="form-title">Property Enquiry</h3>
+    <p class="form-sub">Tell us what you're looking for. We'll be in touch within 24 hours.</p>
+    <div class="form-row">
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="John Kamau"></div>
+      <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+254 7XX XXX XXX"></div>
+    </div>
+    <div class="fg"><label>Budget Range</label>
+      <select><option value="">Select your budget</option><option>Under Ksh 10M</option><option>Ksh 10M – 30M</option><option>Ksh 30M – 80M</option><option>Ksh 80M – 200M</option><option>Above Ksh 200M / USD</option></select>
+    </div>
+    <div class="fg"><label>Preferred Location</label>
+      <select><option value="">Select location</option><option>Runda</option><option>Lavington</option><option>Westlands</option><option>Kilimani</option><option>Karen</option><option>Nyali, Mombasa</option><option>Kiambu Road</option><option>Ruiru / Tatu City Area</option><option>Juja</option><option>Open to Options</option></select>
+    </div>
+    <div class="fg"><label>Tell Us More</label><textarea placeholder="Type of property, number of bedrooms, any specific requirements..."></textarea></div>
+    <button class="f-sub" onclick="alert('Thank you! Ray will be in touch within 24 hours.\n\nFor immediate response, WhatsApp Ray directly on +254 719 186 889 💬')">Submit Enquiry →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fl-logo"><strong>Mansa</strong> Plus</div>
+      <div class="fl-tag">Luxury Real Estate · Kenya</div>
+      <p class="fl-desc">Kenya's most cinematic real estate experience. From Ksh 2.8M plots to $1.3M penthouses — every property deserves a great story.</p>
+      <div class="fl-socs">
+        <a href="https://instagram.com/makmansa" class="fl-soc" target="_blank">IG</a>
+        <a href="https://tiktok.com/@makmansa" class="fl-soc" target="_blank">TK</a>
+        <a href="https://www.youtube.com/@MansaPlus" class="fl-soc" target="_blank">YT</a>
+        <a href="https://x.com/mansaplus" class="fl-soc" target="_blank">𝕏</a>
+      </div>
+    </div>
+    <div>
+      <p class="fc-t">Properties</p>
+      <ul class="fl-links">
+        <li><a href="#listings">Runda & Karen</a></li>
+        <li><a href="#listings">Lavington</a></li>
+        <li><a href="#listings">Westlands</a></li>
+        <li><a href="#listings">Kilimani</a></li>
+        <li><a href="#listings">Plots & Land</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fc-t">Explore</p>
+      <ul class="fl-links">
+        <li><a href="#yt-tours">Video Tours</a></li>
+        <li><a href="#about">About Mak Mansa</a></li>
+        <li><a href="#listings">All Listings</a></li>
+        <li><a href="https://www.youtube.com/@MansaPlus" target="_blank">YouTube Channel</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="fc-t">Contact Ray</p>
+      <ul class="fl-links">
+        <li><a href="https://wa.me/254719186889">+254 719 186 889</a></li>
+        <li><a href="#">9am – 5pm EAT</a></li>
+        <li><a href="https://instagram.com/makmansa">@makmansa</a></li>
+        <li><a href="https://www.youtube.com/@MansaPlus">@MansaPlus</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <p class="fb-c">© 2026 Mansa Plus · Luxury Real Estate · Kenya</p>
+    <p class="fb-cr">Design proposal by <a href="mailto:josiegacau@gmail.com">Josie Gacau</a> · <a href="https://wa.me/254745882043">+254 745 882 043</a></p>
+  </div>
+</footer>
+
+<!-- CLAIM BAR -->
+<div class="claim">
+  <p class="claim-txt">🔒 <strong>Design demo only</strong> — built exclusively for Mansa Plus. Ready to go live?</p>
+  <a href="https://wa.me/254745882043?text=Hi%20Josie!%20I%20saw%20the%20Mansa%20Plus%20demo%20and%20I%27m%20interested" class="claim-btn">Claim This Website →</a>
+</div>
+
+<!-- STICKY WA -->
+<div class="swa">
+  <span class="swa-lbl">Call Ray</span>
+  <a href="https://wa.me/254719186889?text=Hi%20Ray!%20I%27d%20like%20to%20enquire%20about%20a%20Mansa%20Plus%20property" target="_blank" class="swa-btn">💬</a>
+</div>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(e => {
+    e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('visible'); obs.unobserve(x.target); }});
+  }, {threshold: 0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Mobile nav
+  function toggleMenu() {
+    const l = document.querySelector('.nav-links');
+    const o = l.style.display === 'flex';
+    l.style.display = o ? 'none' : 'flex';
+    if (!o) Object.assign(l.style, {
+      flexDirection:'column', position:'fixed', top:'80px',
+      left:'0', right:'0', background:'rgba(8,8,8,.98)',
+      padding:'24px 24px 32px', borderBottom:'1px solid rgba(255,255,255,.08)',
+      gap:'24px', backdropFilter:'blur(20px)'
+    });
+  }
+  document.querySelectorAll('.nav-links a').forEach(l => {
+    l.addEventListener('click', () => {
+      if(window.innerWidth <= 960) document.querySelector('.nav-links').style.display = 'none';
+    });
+  });
+</script>
+</body>
+</html>
